@@ -94,6 +94,7 @@ const handleResultClick = (event: Event, url: string): void => {
 // --- Core Search Logic ---
 const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 	if (!keyword) {
+		if (isDesktop ? keywordMobile : keywordDesktop) return;
 		cancelPendingSearch();
 		setPanelVisibility(false, isDesktop);
 		result = [];
@@ -140,8 +141,6 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 onMount(() => {
 	const initializePagefind = () => {
 		initialized = true;
-		if (keywordDesktop) search(keywordDesktop, true);
-		if (keywordMobile) search(keywordMobile, false);
 	};
 
 	if (import.meta.env.DEV) {
