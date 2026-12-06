@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "Sekiro Heading";
+  src: url("../assets/type/heading.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --sekiro-serif: "Sekiro Heading", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --sekiro-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+body { font-family: var(--sekiro-sans); }
+html:not(.dark) { --page-bg: #f1f4f5; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+.banner-home-text-overlay .banner-title,
+.sekiro-section-heading h2, .sekiro-page-heading h1, .sekiro-error h1 {
+  font-family: var(--sekiro-serif);
+  font-weight: 700;
+}
+.banner-home-text-overlay .banner-title {
+  letter-spacing: .065em;
+  text-shadow: 0 3px 20px #06192a80;
+}
+
+.sekiro-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin: 0 0 .65rem;
+  padding: .64rem 1rem;
+  border-radius: .85rem;
+  background: var(--card-bg);
+  border: 1px solid var(--line-divider);
+}
+.sekiro-section-heading h2 { font-size: 1.45rem; line-height: 1.35; }
+.sekiro-section-heading a, .sekiro-footer a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-size: .9rem;
+}
+.sekiro-section-heading a { flex: none; }
+.sekiro-footer {
+  margin: 2.25rem auto 0;
+  padding: 1.35rem 1rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4rem 1.6rem;
+  border-top: 1px solid var(--line-divider);
+  color: var(--text-75, #52636d);
+  font-size: .9rem;
+}
+.sekiro-footer-dot { padding: 0 .3rem; }
+.sekiro-panel { padding: clamp(1.2rem, 3.8vw, 2.55rem); }
+.sekiro-page-heading {
+  display: flex;
+  align-items: start;
+  gap: .85rem;
+  margin-bottom: 1.45rem;
+}
+.sekiro-page-icon, .sekiro-friend-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: .8rem;
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  font-size: 1.36rem;
+}
+.sekiro-page-heading h1, .sekiro-error h1 {
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  line-height: 1.25;
+  margin: 0;
+}
+.sekiro-page-heading p, .sekiro-error p {
+  color: currentColor;
+  opacity: .77;
+  margin: .42rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.sekiro-friends {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: .85rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sekiro-friend {
+  min-height: 6.2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  padding: .9rem;
+  border: 1px solid var(--line-divider);
+  border-radius: .85rem;
+  background: color-mix(in srgb, var(--card-bg) 93%, var(--primary));
+  transition: border-color .2s, background-color .2s;
+}
+.sekiro-friend:hover, .sekiro-friend:focus-visible {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--card-bg) 86%, var(--primary));
+}
+.sekiro-friend-copy { display: grid; gap: .27rem; }
+.sekiro-friend-copy strong { font-size: 1.08rem; }
+.sekiro-friend-copy > span { font-size: .92rem; opacity: .8; line-height: 1.4; }
+.sekiro-friend-tag {
+  justify-self: start;
+  white-space: nowrap;
+  border-radius: .5rem;
+  padding: .26rem .5rem;
+  font-size: .875rem;
+  color: var(--btn-content);
+  background: var(--btn-regular-bg);
+}
+.sekiro-error { text-align: center; min-height: 19rem; display: grid; place-content: center; }
+.sekiro-error .sekiro-error-code { color: var(--primary); font: 700 2.05rem/1.4 ui-monospace, Consolas, monospace; margin: 0 0 .28rem; }
+.sekiro-error-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
+.sekiro-error-actions a { background: var(--btn-regular-bg); color: var(--btn-content); padding: .57rem .86rem; border-radius: .55rem; }
+.sekiro-error-actions a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .sekiro-section-heading { padding: .55rem .72rem; }
+  .sekiro-section-heading h2 { font-size: 1.23rem; }
+  .sekiro-friend { grid-template-columns: auto minmax(0, 1fr); gap: .5rem .7rem; }
+  .sekiro-friend-mark { grid-row: span 2; }
+  .sekiro-friend-tag { grid-column: 2; }
+  .sekiro-footer { margin-top: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import ImageWrapper from "@/components/common/ImageWrapper.astro";
+import { profileConfig } from "@/config/profileConfig";
+import { url } from "@/utils/url-utils";
+
+interface Props {
+  class?: string;
+  style?: string;
+}
+const { style, class: className } = Astro.props;
+---
+
+<div class:list={["card-base", "px-4 py-5", className]} style={style}>
+  <a aria-label="关于作者" href={url("/about/")} class="block mx-auto w-23 h-23 mb-3 rounded-xl overflow-hidden">
+    <ImageWrapper src={profileConfig.avatar} alt="" class="w-full h-full" loading="eager" widths={[160]} sizes="92px" />
+  </a>
+  <div class="text-center">
+    <div class="font-bold text-xl mb-2 text-90">{profileConfig.name}</div>
+    <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">{profileConfig.bio}</p>
+    {profileConfig.links.length > 0 && (
+      <div class="flex flex-wrap gap-2 justify-center mt-3">
+        {profileConfig.links.map((link) => (
+          <a href={url(link.url)} class="btn-regular rounded-lg min-h-10 gap-2 px-3 font-medium" aria-label={link.name}>
+            <Icon name={link.icon} class="text-lg" aria-hidden="true" />
+            {link.showName && link.name}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</div>

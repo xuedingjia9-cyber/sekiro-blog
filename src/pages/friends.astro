@@ -1,0 +1,35 @@
+---
+import { Icon } from "astro-icon/components";
+import { friendsPageConfig, getEnabledFriends } from "@/config/friendsConfig";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+const items = getEnabledFriends();
+---
+
+<MainGridLayout title={friendsPageConfig.title} description={friendsPageConfig.description}>
+  <section class="card-base sekiro-panel" aria-labelledby="friends-title">
+    <div class="sekiro-page-heading">
+      <span class="sekiro-page-icon"><Icon name="material-symbols:link-rounded" aria-hidden="true" /></span>
+      <div>
+        <h1 id="friends-title">{friendsPageConfig.title}</h1>
+        <p>{friendsPageConfig.description}</p>
+      </div>
+    </div>
+    <ul class="sekiro-friends">
+      {items.map((item) => (
+        <li>
+          <a class="sekiro-friend" href={item.siteurl} target="_blank" rel="noopener noreferrer">
+            <span class="sekiro-friend-mark" aria-hidden="true">
+              <Icon name="material-symbols:language-rounded" />
+            </span>
+            <span class="sekiro-friend-copy">
+              <strong>{item.title}</strong>
+              <span>{item.desc}</span>
+            </span>
+            {item.tags?.map((tag) => <span class="sekiro-friend-tag">{tag}</span>)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</MainGridLayout>

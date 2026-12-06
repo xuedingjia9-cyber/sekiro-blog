@@ -1,0 +1,8 @@
+---
+import { siteConfig } from "@/config/siteConfig";
+import { url } from "@/utils/url-utils";
+---
+<footer class="site-footer sekiro-footer pointer-events-auto" aria-label="页脚">
+  <span>{siteConfig.title} <span class="sekiro-footer-dot" aria-hidden="true">·</span> <a href={url("/rss.xml")}>RSS订阅</a></span>
+  <span>基于<a href="https://astro.build/" rel="noopener noreferrer">Astro</a>与<a href="https://github.com/CuteLeaf/Firefly" rel="noopener noreferrer">Firefly</a></span>
+</footer>
